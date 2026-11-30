@@ -139,17 +139,17 @@ hs = np.sin(alt) * np.cos(slope) + np.cos(alt) * np.sin(slope) * np.cos(az - mat
 hs = np.clip(hs, 0, 1)
 
 PAL = np.array([(14, 26, 36), (36, 66, 44), (70, 70, 46), (52, 66, 42), (48, 46, 44), (42, 42, 46), (30, 52, 48), (44, 48, 42)], np.float32)
-def shaded(pal, gray=False):
+def shaded(pal, gray=False, lo=0.32, k=1.0):
     base = pal[cls]
     if gray:
         g = base.mean(-1, keepdims=True); base = base * 0.25 + g * 0.75
-    s = (0.32 + 1.0 * hs)[..., None]
+    s = (lo + k * hs)[..., None]
     rgb = base * s
     water = (cls == 0)[..., None]
     rgb = np.where(water, pal[0], rgb)
     return rgb
 
-def contours(rgb, alpha_min=0.10, alpha_maj=0.24):
+def contours(rgb, alpha_min=0.10, alpha_maj=0.24, color=(225, 218, 200)):
     band = np.floor(elev / 20).astype(np.int32)
     edge = np.zeros_like(band, bool)
     edge[:, 1:] |= band[:, 1:] != band[:, :-1]
@@ -159,9 +159,11 @@ def contours(rgb, alpha_min=0.10, alpha_maj=0.24):
     maj[:, 1:] |= b5[:, 1:] != b5[:, :-1]
     maj[1:, :] |= b5[1:, :] != b5[:-1, :]
     a = np.where(maj, alpha_maj, np.where(edge, alpha_min, 0))[..., None] * (cls != 0)[..., None]
-    return rgb * (1 - a) + np.array([225, 218, 200]) * a
+    return rgb * (1 - a) + np.array(color) * a
 
-def overlay_lines(base_rgb, draw_trail=True, road_alpha=1.0):
+DARK_LINES = dict(road=(190, 180, 160), park=(150, 170, 135, 190), trail=(217, 164, 65, 150))
+LIGHT_LINES = dict(road=(110, 100, 88), park=(60, 105, 55, 210), trail=(190, 110, 10, 190))
+def overlay_lines(base_rgb, draw_trail=True, road_alpha=1.0, col=DARK_LINES):
     SS = 2
     ov = Image.new("RGBA", (BW * SS, BH * SS), (0, 0, 0, 0))
     od = ImageDraw.Draw(ov)
@@ -169,7 +171,7 @@ def overlay_lines(base_rgb, draw_trail=True, road_alpha=1.0):
     for rank, l in sorted(roads, key=lambda r: r[0]):
         w = {1: 1.0, 2: 1.8, 3: 3.0}[rank] * SS
         a = int({1: 40, 2: 80, 3: 120}[rank] * road_alpha)
-        od.line([P(p) for p in l], fill=(190, 180, 160, a), width=int(w), joint="curve")
+        od.line([P(p) for p in l], fill=col["road"] + (a,), width=int(w), joint="curve")
     def dashed(pts, col, w, on=7, off=5):
         pts = [P(p) for p in pts]
         acc, draw = 0, True
@@ -182,9 +184,9 @@ def overlay_lines(base_rgb, draw_trail=True, road_alpha=1.0):
                              (x0 + (x1 - x0) * (t + step) / seg, y0 + (y1 - y0) * (t + step) / seg)], fill=col, width=w)
                 t += step; acc += step
                 if acc >= (on if draw else off) * SS: acc, draw = 0, not draw
-    for ring in park_outline: dashed(ring, (150, 170, 135, 190), 2 * SS, 9, 5)
+    for ring in park_outline: dashed(ring, col["park"], 2 * SS, 9, 5)
     if draw_trail:
-        for l in trail: dashed(l, (217, 164, 65, 150), int(1.3 * SS), 3, 3)
+        for l in trail: dashed(l, col["trail"], int(1.3 * SS), 3, 3)
     ov = ov.resize((BW, BH), Image.LANCZOS)
     o = np.asarray(ov).astype(np.float32)
     a = o[..., 3:4] / 255
@@ -193,6 +195,10 @@ def overlay_lines(base_rgb, draw_trail=True, road_alpha=1.0):
 terrain = overlay_lines(contours(shaded(PAL)))
 Image.fromarray(np.clip(terrain, 0, 255).astype(np.uint8)).save(f"{OUT}/terrain.webp", quality=82, method=6)
 print("terrain.webp written")
+PAL_L = np.array([(168, 198, 222), (146, 182, 136), (226, 220, 180), (188, 204, 156), (230, 226, 218), (216, 214, 214), (176, 206, 196), (220, 220, 204)], np.float32)
+terrain_l = overlay_lines(contours(shaded(PAL_L, lo=0.5, k=0.72), 0.16, 0.32, (120, 92, 64)), col=LIGHT_LINES)
+Image.fromarray(np.clip(terrain_l, 0, 255).astype(np.uint8)).save(f"{OUT}/terrain-light.webp", quality=82, method=6)
+print("terrain-light.webp written")
 
 # ---------------- sim grid ----------------
 def block(a, fn):
@@ -275,6 +281,11 @@ burn_count = np.zeros((GH, GW), np.float32)
 sizes = []
 t0 = time.time()
 done = 0
+if os.environ.get("SKIP_SIM"):
+    bp_saved = np.load(f"{HERE}/data/bp.npy")
+    burn_count = bp_saved * N_FIRES
+    sizes = [0]
+    done = N_FIRES
 while done < N_FIRES:
     nb = min(B, N_FIRES - done)
     state = np.zeros((nb, GH, GW), np.uint8)  # 0 unburned,1 burning,2 burnt
@@ -306,7 +317,7 @@ while done < N_FIRES:
     print(f"  fires {done}/{N_FIRES}  ({time.time() - t0:.0f}s)", flush=True)
 
 bp = burn_count / N_FIRES
-np.save(f"{HERE}/data/bp.npy", bp)
+if not os.environ.get("SKIP_SIM"): np.save(f"{HERE}/data/bp.npy", bp)
 vals = bp[burnable & (bp > 0)]
 print("acres p10/p50/p90/p99", np.percentile(sizes, [10, 50, 90, 99]).round())
 print("burned cells/fire mean", burn_count.sum() / N_FIRES, "mean acres/fire", burn_count.sum() / N_FIRES * m_per_cell**2 / 4046.86)
@@ -327,6 +338,13 @@ hazard = base_g * (1 - a) + hz_a[..., :3] * a
 hazard = overlay_lines(hazard, draw_trail=False, road_alpha=0.8)
 Image.fromarray(np.clip(hazard, 0, 255).astype(np.uint8)).save(f"{OUT}/hazard.webp", quality=82, method=6)
 print("hazard.webp written")
+base_gl = contours(shaded(PAL_L, gray=True, lo=0.55, k=0.6), 0.10, 0.2, (110, 90, 70))
+HZL = HZ.copy(); HZL[1:, 3] = np.minimum(255, HZL[1:, 3] * 1.25)
+hzl_a = np.asarray(Image.fromarray(HZL[klass].astype(np.uint8), "RGBA").resize((BW, BH), Image.NEAREST).filter(ImageFilter.GaussianBlur(2.5))).astype(np.float32)
+al = hzl_a[..., 3:4] / 255
+hazard_l = overlay_lines(base_gl * (1 - al) + hzl_a[..., :3] * al, draw_trail=False, road_alpha=0.8, col=LIGHT_LINES)
+Image.fromarray(np.clip(hazard_l, 0, 255).astype(np.uint8)).save(f"{OUT}/hazard-light.webp", quality=82, method=6)
+print("hazard-light.webp written")
 
 # ---------------- data for the browser ----------------
 LABELS = [

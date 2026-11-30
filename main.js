@@ -6,6 +6,24 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = (id) => document.getElementById(id);
 
+  /* ---------- theme ---------- */
+  const root = document.documentElement;
+  const isDark = () => root.getAttribute("data-theme") === "dark";
+  const toggle = $("theme-toggle");
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  function syncThemeUI() {
+    if (toggle) toggle.setAttribute("aria-label", isDark() ? "Switch to light theme" : "Switch to dark theme");
+    if (metaTheme) metaTheme.setAttribute("content", isDark() ? "#0c0e0d" : "#f5f2ea");
+  }
+  if (toggle) toggle.addEventListener("click", () => {
+    const t = isDark() ? "light" : "dark";
+    root.setAttribute("data-theme", t);
+    try { localStorage.setItem("sf-theme", t); } catch (e) { /* storage unavailable */ }
+    syncThemeUI();
+    window.dispatchEvent(new Event("themechange"));
+  });
+  syncThemeUI();
+
   /* ---------- year ---------- */
   if ($("year")) $("year").textContent = new Date().getFullYear();
 
@@ -279,28 +297,42 @@
     }
 
     /* ---- offscreen layers ---- */
-    const terrain = new Image();
-    terrain.src = "assets/terrain.webp";
-    terrain.onload = () => { if (!running) render(); };
+    const terrainImgs = {};
+    const terrainFor = (dark) => {
+      const key = dark ? "dark" : "light";
+      if (!terrainImgs[key]) {
+        const im = new Image();
+        im.onload = () => { if (!running) render(); };
+        im.src = dark ? "assets/terrain.webp" : "assets/terrain-light.webp";
+        terrainImgs[key] = im;
+      }
+      return terrainImgs[key];
+    };
+    window.addEventListener("themechange", () => { if (!running) render(); });
     const fireCv = document.createElement("canvas"); fireCv.width = GW; fireCv.height = GH;
     const fctx = fireCv.getContext("2d");
     const fImg = fctx.createImageData(GW, GH);
     const glowCv = document.createElement("canvas"); glowCv.width = Math.ceil(GW / 3); glowCv.height = Math.ceil(GH / 3);
     const gctx = glowCv.getContext("2d");
     // smoke sprite
-    const puff = document.createElement("canvas"); puff.width = puff.height = 64;
-    {
-      const p = puff.getContext("2d");
+    const makePuff = (c0, c1, c2) => {
+      const cv = document.createElement("canvas"); cv.width = cv.height = 64;
+      const p = cv.getContext("2d");
       const g = p.createRadialGradient(32, 32, 0, 32, 32, 32);
-      g.addColorStop(0, "rgba(205,200,190,0.55)"); g.addColorStop(0.5, "rgba(170,165,158,0.22)"); g.addColorStop(1, "rgba(150,145,140,0)");
+      g.addColorStop(0, c0); g.addColorStop(0.5, c1); g.addColorStop(1, c2);
       p.fillStyle = g; p.fillRect(0, 0, 64, 64);
-    }
+      return cv;
+    };
+    const puffDark = makePuff("rgba(205,200,190,0.55)", "rgba(170,165,158,0.22)", "rgba(150,145,140,0)");
+    const puffLight = makePuff("rgba(110,104,98,0.45)", "rgba(125,120,114,0.2)", "rgba(140,135,130,0)");
     const smoke = [];
 
     function render() {
+      const dark = isDark();
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = "#121614"; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = dark ? "#121614" : "#ece7db"; ctx.fillRect(0, 0, W, H);
       const mw = IMG_W * scale, mh = IMG_H * scale;
+      const terrain = terrainFor(dark);
       if (terrain.complete && terrain.naturalWidth) ctx.drawImage(terrain, ox, oy, mw, mh);
 
       // fire + scar layer
@@ -314,7 +346,7 @@
         } else if (s === 2) {
           const h = heat[i];
           if (h > 0.003) heat[i] = h * 0.975;
-          d[o] = 18 + 200 * h; d[o + 1] = 12 + 60 * h * h; d[o + 2] = 10; d[o + 3] = 175 + 80 * h;
+          d[o] = 18 + 200 * h; d[o + 1] = 12 + 60 * h * h; d[o + 2] = 10; d[o + 3] = (dark ? 175 : 150) + 80 * h;
         } else d[o + 3] = 0;
       }
       fctx.putImageData(fImg, 0, 0);
@@ -323,8 +355,8 @@
       // glow
       gctx.clearRect(0, 0, glowCv.width, glowCv.height);
       gctx.drawImage(fireCv, 0, 0, glowCv.width, glowCv.height);
-      ctx.globalCompositeOperation = "lighter";
-      ctx.globalAlpha = 0.55;
+      ctx.globalCompositeOperation = dark ? "lighter" : "source-over";
+      ctx.globalAlpha = dark ? 0.55 : 0.35;
       ctx.drawImage(glowCv, ox, oy, mw, mh);
       ctx.globalAlpha = 1;
       ctx.globalCompositeOperation = "source-over";
@@ -333,23 +365,23 @@
       for (const p of smoke) {
         ctx.globalAlpha = p.a * Math.min(1, p.age / 12) * (1 - p.age / p.life);
         const r = p.r;
-        ctx.drawImage(puff, p.x - r, p.y - r, r * 2, r * 2);
+        ctx.drawImage(dark ? puffDark : puffLight, p.x - r, p.y - r, r * 2, r * 2);
       }
       ctx.globalAlpha = 1;
 
-      drawLabels(mw, mh);
+      drawLabels(mw, mh, dark);
     }
 
-    function drawLabels(mw, mh) {
+    function drawLabels(mw, mh, dark) {
       ctx.textAlign = "center"; ctx.textBaseline = "middle";
       for (const l of D.labels) {
         const x = ox + l.x * mw, y = oy + l.y * mh;
         if (x < 20 || x > W - 20 || y < 70 || y > H - 20) continue;
-        if (l.k === "park") { ctx.font = "italic 300 22px Fraunces, Georgia, serif"; ctx.fillStyle = "rgba(205,220,190,.85)"; }
-        else if (l.k === "water") { ctx.font = "italic 400 14px Fraunces, Georgia, serif"; ctx.fillStyle = "rgba(140,175,200,.8)"; }
-        else if (l.k === "road") { ctx.font = "500 9.5px 'IBM Plex Mono', monospace"; ctx.fillStyle = "rgba(220,210,190,.55)"; }
-        else { ctx.font = "500 10px 'IBM Plex Mono', monospace"; ctx.fillStyle = "rgba(233,228,216,.6)"; }
-        ctx.shadowColor = "rgba(0,0,0,.9)"; ctx.shadowBlur = 6;
+        if (l.k === "park") { ctx.font = "italic 400 22px Fraunces, Georgia, serif"; ctx.fillStyle = dark ? "rgba(205,220,190,.85)" : "rgba(38,74,34,.92)"; }
+        else if (l.k === "water") { ctx.font = "italic 400 14px Fraunces, Georgia, serif"; ctx.fillStyle = dark ? "rgba(140,175,200,.8)" : "rgba(40,88,128,.9)"; }
+        else if (l.k === "road") { ctx.font = "500 9.5px 'IBM Plex Mono', monospace"; ctx.fillStyle = dark ? "rgba(220,210,190,.55)" : "rgba(70,62,52,.75)"; }
+        else { ctx.font = "500 10px 'IBM Plex Mono', monospace"; ctx.fillStyle = dark ? "rgba(233,228,216,.6)" : "rgba(40,42,38,.75)"; }
+        ctx.shadowColor = dark ? "rgba(0,0,0,.9)" : "rgba(255,255,255,.95)"; ctx.shadowBlur = 6;
         ctx.fillText(l.k === "place" || l.k === "road" ? l.t.toUpperCase().split("").join(" ") : l.t, x, y);
       }
       ctx.shadowBlur = 0;
@@ -436,7 +468,7 @@
         fade = Math.min(1, fade + 0.02);
         if (fade >= 1) { reset(); igniteScenario(); fading = false; }
       } else fade = Math.max(0, fade - 0.03);
-      if (fade > 0) { ctx.fillStyle = `rgba(18,22,20,${fade})`; ctx.fillRect(0, 0, W, H); }
+      if (fade > 0) { ctx.fillStyle = isDark() ? `rgba(18,22,20,${fade})` : `rgba(236,231,219,${fade})`; ctx.fillRect(0, 0, W, H); }
       requestAnimationFrame(loop);
     }
 
@@ -483,7 +515,7 @@
     const tick = (t) => {
       if (!active) return;
       ectx.clearRect(0, 0, ew, eh);
-      ectx.globalCompositeOperation = "lighter";
+      ectx.globalCompositeOperation = isDark() ? "lighter" : "source-over";
       for (const p of parts) {
         p.y -= p.vy; p.x += p.vx + Math.sin(t / 900 + p.ph) * 0.25;
         p.life = Math.min(1, p.y / eh + 0.1);

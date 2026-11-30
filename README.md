@@ -9,8 +9,8 @@ index.html          page content
 styles.css          design + animations
 main.js             hero fire simulation, hazard-map slider, scroll effects, contact form
 assets/
-  terrain.webp      shaded-relief + land-cover basemap of Forest Park
-  hazard.webp       relative burn-probability map (Monte Carlo of simulated fires)
+  terrain(-light).webp  shaded-relief + land-cover basemap (dark / light theme)
+  hazard(-light).webp   relative burn-probability map (dark / light theme)
   fp-data.js        simulation grid: elevation, fuel class, park mask, labels
 tools/              Python pipeline that builds the files in assets/
 ```
@@ -36,6 +36,7 @@ python3 fetch_dem.py                       # terrain tiles -> tools/data/tiles
 curl --data-urlencode "data@osm_landcover.overpassql"  https://overpass-api.de/api/interpreter -o data/osm.json
 curl --data-urlencode "data@osm_park_rivers.overpassql" https://overpass-api.de/api/interpreter -o data/osm2.json
 python3 build_forest_park_assets.py ../assets 2400   # needs numpy + Pillow
+# SKIP_SIM=1 re-renders the maps from the saved simulation (data/bp.npy)
 ```
 
 The hero animation and hazard preview use a **simplified stochastic spread model**

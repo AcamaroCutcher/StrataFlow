@@ -9,12 +9,19 @@
   <meta property="og:description" content="Fast AI surrogate wildfire models for Portland's Forest Park, and a path toward modeling Earth and beyond." />
   <meta property="og:url" content="https://ai-strataflow.com" />
   <meta property="og:image" content="https://ai-strataflow.com/assets/terrain.webp" />
-  <meta name="theme-color" content="#0c0e0d" />
+  <meta name="theme-color" content="#f5f2ea" />
+  <script>
+    (function () {
+      var t = "light";
+      try { t = localStorage.getItem("sf-theme") || "light"; } catch (e) {}
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="preload" href="assets/terrain.webp" as="image" />
+  <link rel="preload" href="assets/terrain-light.webp" as="image" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -36,7 +43,13 @@
       <a href="#company">Company</a>
       <a href="#vision">Vision</a>
     </nav>
-    <a href="#contact" class="btn btn-small">Contact us</a>
+    <div class="nav-right">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle light / dark">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" /></svg>
+      </button>
+      <a href="#contact" class="btn btn-small">Contact us</a>
+    </div>
   </header>
 
   <main id="top">
@@ -206,9 +219,11 @@
         <div class="hz reveal">
           <div class="hz-frame" id="hz-frame">
             <div class="hz-inner">
-              <img src="assets/terrain.webp" alt="Shaded-relief terrain and land cover map of Forest Park, Portland" loading="lazy" />
+              <img class="theme-light" src="assets/terrain-light.webp" alt="Shaded-relief terrain and land cover map of Forest Park, Portland" loading="lazy" />
+              <img class="theme-dark" src="assets/terrain.webp" alt="" loading="lazy" />
               <div class="hz-top" id="hz-top">
-                <img src="assets/hazard.webp" alt="Relative burn probability map of Forest Park from simulated fires" loading="lazy" />
+                <img class="theme-light" src="assets/hazard-light.webp" alt="Relative burn probability map of Forest Park from simulated fires" loading="lazy" />
+                <img class="theme-dark" src="assets/hazard.webp" alt="" loading="lazy" />
               </div>
               <div class="hz-labels" id="hz-labels" aria-hidden="true"></div>
             </div>
