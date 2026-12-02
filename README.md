@@ -39,9 +39,10 @@ python3 build_forest_park_assets.py ../assets 2400   # needs numpy + Pillow
 # SKIP_SIM=1 re-renders the maps from the saved simulation (data/bp.npy)
 ```
 
-The hero animation and hazard preview use a **simplified stochastic spread model**
-(wind and slope factors on a ~49 m grid). They illustrate the approach and are not
-StrataFlow's production surrogate model.
+The hero animation and the strata "fire behavior" layer use a **simplified minimum-travel-time
+spread model** (Dijkstra on a 16-neighbour stencil, with fuel, slope, wind and smooth spatial
+noise, on a ~49 m grid). The hazard preview was built with a simplified stochastic model.
+Both illustrate the approach and are not StrataFlow's production surrogate model.
 
 ## Data attribution
 

@@ -37,6 +37,7 @@
       <span>StrataFlow</span>
     </a>
     <nav class="nav-links" aria-label="Primary">
+      <a href="#layers">Layers</a>
       <a href="#approach">Approach</a>
       <a href="#hazard">Hazard maps</a>
       <a href="#solutions">Solutions</a>
@@ -89,7 +90,7 @@
         <p class="hud-hint">Click the forest to start an ignition</p>
       </aside>
 
-      <a href="#problem" class="scroll-cue" aria-label="Scroll to content"><span></span></a>
+      <a href="#layers" class="scroll-cue" aria-label="Scroll to content"><span></span></a>
     </section>
 
     <!-- ============ TRUST STRIP ============ -->
@@ -102,11 +103,56 @@
       </div>
     </div>
 
+    <!-- ============ STRATA (scroll-driven) ============ -->
+    <section class="strata" id="layers">
+      <div class="strata-sticky">
+        <div class="container strata-inner">
+          <div class="strata-copy">
+            <span class="kicker">01 · The layers</span>
+            <h2>Every fire is a<br /><em>stack of strata.</em></h2>
+            <p class="section-intro">
+              Our models read the landscape the way fire does: one layer at a time, all interacting at once.
+              These are real layers for the northern ridge of Forest Park.
+            </p>
+            <ul class="strata-legend" id="strata-legend">
+              <li data-i="4"><span class="swatch s-hazard"></span><div><b>Hazard map</b><small>The output: where risk concentrates, block by block</small></div></li>
+              <li data-i="3"><span class="swatch s-fire"></span><div><b>Fire behavior</b><small>Spread rate and arrival time across the ridge</small></div></li>
+              <li data-i="2"><span class="swatch s-wind"></span><div><b>Weather</b><small>East wind, sped up and steered by the terrain</small></div></li>
+              <li data-i="1"><span class="swatch s-fuel"></span><div><b>Fuels</b><small>Douglas-fir canopy, grass, shrub, and homes</small></div></li>
+              <li data-i="0"><span class="swatch s-terrain"></span><div><b>Terrain</b><small>Elevation, slope, and ridgelines</small></div></li>
+            </ul>
+            <p class="strata-hint">Hover the stack to drill a core sample · click a layer to jump to it</p>
+          </div>
+
+          <div class="stack-wrap" aria-hidden="true">
+            <div class="stack" id="stack">
+              <div class="core"><i class="core-line"></i></div>
+              <div class="layer l-terrain" style="--i:0"><i class="pin"></i><span>Terrain</span></div>
+              <div class="layer l-fuel" style="--i:1"><i class="pin"></i><span>Fuels</span></div>
+              <div class="layer l-wind" style="--i:2"><i class="pin"></i><span>Weather</span></div>
+              <div class="layer l-fire" style="--i:3"><i class="pin"></i><span>Fire</span></div>
+              <div class="layer l-hazard" style="--i:4"><i class="pin"></i><span>Hazard</span></div>
+            </div>
+            <div class="core-readout" id="core-readout">
+              <p class="core-title">Core sample</p>
+              <dl>
+                <div data-i="4"><dt>Hazard</dt><dd>—</dd></div>
+                <div data-i="3"><dt>Fire</dt><dd>—</dd></div>
+                <div data-i="2"><dt>Weather</dt><dd>—</dd></div>
+                <div data-i="1"><dt>Fuels</dt><dd>—</dd></div>
+                <div data-i="0"><dt>Terrain</dt><dd>—</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ PROBLEM ============ -->
     <section class="section" id="problem">
       <div class="container">
         <div class="section-head reveal">
-          <span class="kicker">01 · The problem</span>
+          <span class="kicker">02 · The problem</span>
           <h2>A city built against<br /><em>the edge of a forest.</em></h2>
         </div>
 
@@ -154,7 +200,7 @@
     <section class="section section-alt" id="approach">
       <div class="container">
         <div class="section-head reveal">
-          <span class="kicker">02 · Our approach</span>
+          <span class="kicker">03 · Our approach</span>
           <h2>Teach a neural network<br /><em>to think like the physics.</em></h2>
           <p class="section-intro">
             A <strong>surrogate model</strong> learns to reproduce the output of slow, physics-based fire
@@ -207,7 +253,7 @@
     <section class="section" id="hazard">
       <div class="container">
         <div class="section-head reveal">
-          <span class="kicker">03 · Hazard mapping</span>
+          <span class="kicker">04 · Hazard mapping</span>
           <h2>Thousands of fires,<br /><em>one map of risk.</em></h2>
           <p class="section-intro">
             A hazard map comes from simulating many fires under realistic weather and counting how often each
@@ -251,38 +297,6 @@
               Preview built with a simplified spread model, not our production surrogate. It is not for
               operational or insurance decisions. Production maps will use LiDAR-derived fuels at parcel resolution.
             </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ STRATA (scroll-driven) ============ -->
-    <section class="strata" id="layers">
-      <div class="strata-sticky">
-        <div class="container strata-inner">
-          <div class="strata-copy">
-            <span class="kicker">04 · The layers</span>
-            <h2>Every fire is a<br /><em>stack of strata.</em></h2>
-            <p class="section-intro">
-              Our models read the landscape the way fire does: one layer at a time, all interacting at once.
-            </p>
-            <ul class="strata-legend" id="strata-legend">
-              <li data-i="4"><span class="swatch s-hazard"></span><div><b>Hazard map</b><small>The output: where risk concentrates, block by block</small></div></li>
-              <li data-i="3"><span class="swatch s-fire"></span><div><b>Fire behavior</b><small>Spread rate, intensity, and flame length</small></div></li>
-              <li data-i="2"><span class="swatch s-wind"></span><div><b>Weather</b><small>Wind, humidity, and temperature through the season</small></div></li>
-              <li data-i="1"><span class="swatch s-fuel"></span><div><b>Fuels</b><small>Douglas-fir canopy, understory, and moisture</small></div></li>
-              <li data-i="0"><span class="swatch s-terrain"></span><div><b>Terrain</b><small>Slope, aspect, and ridgelines from LiDAR</small></div></li>
-            </ul>
-          </div>
-
-          <div class="stack-wrap" aria-hidden="true">
-            <div class="stack" id="stack">
-              <div class="layer l-terrain" style="--i:0"><span>Terrain</span></div>
-              <div class="layer l-fuel" style="--i:1"><span>Fuels</span></div>
-              <div class="layer l-wind" style="--i:2"><span>Weather</span></div>
-              <div class="layer l-fire" style="--i:3"><span>Fire</span></div>
-              <div class="layer l-hazard" style="--i:4"><span>Hazard</span></div>
-            </div>
           </div>
         </div>
       </div>
