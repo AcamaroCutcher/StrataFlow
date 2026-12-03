@@ -20,7 +20,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400..700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="preload" href="assets/terrain-light.webp" as="image" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -66,18 +66,17 @@
       <div class="hero-content">
         <p class="eyebrow"><span class="dot"></span> AI surrogate fire modeling · Portland, Oregon</p>
         <h1 class="hero-title">
-          <span class="line"><span>Thousands of fire scenarios.</span></span>
-          <span class="line"><span><em>Seconds, not hours.</em></span></span>
+          <span class="line"><span>Thousands of fire scenarios</span></span>
+          <span class="line"><span><em>in seconds, not hours</em></span></span>
         </h1>
         <p class="hero-sub">
-          StrataFlow builds AI surrogates of physics-based fire-spread models. They read terrain, fuels, and wind
-          the way the full simulation does, so we can run every plausible ignition and weather pattern instead of a handful.
-          We're starting with <strong>Forest Park</strong>, one of the largest urban forests in the United States,
-          and turning that ensemble into hazard maps people can act on.
+          StrataFlow builds AI surrogates of coupled fire–atmosphere models like <strong>WRF-SFIRE</strong>:
+          the same inputs and outputs, in seconds instead of hours. We're starting with <strong>Forest Park</strong>,
+          one of the largest urban forests in the United States.
         </p>
-        <dl class="hero-spec" aria-label="Model summary">
-          <div><dt>Inputs</dt><dd>Terrain · fuels · wind fields</dd></div>
-          <div><dt>Outputs</dt><dd>Arrival time · burn probability</dd></div>
+        <dl class="hero-spec" aria-label="Model specification">
+          <div><dt>Physics</dt><dd>WRF-SFIRE inputs &amp; outputs</dd></div>
+          <div><dt>Weather</dt><dd>NVIDIA FourCastNet (planned)</dd></div>
           <div><dt>Runtime</dt><dd>Seconds per scenario</dd></div>
         </dl>
         <div class="hero-ctas">
@@ -100,17 +99,24 @@
       </aside>
 
       <a href="#layers" class="scroll-cue" aria-label="Scroll to content"><span></span></a>
+        <!-- audience paths: the two business lines, inside the hero -->
+      <nav class="paths paths-hero" aria-label="Who StrataFlow is for">
+        <div class="container paths-inner">
+          <a class="path" href="#for-homeowners">
+            <span class="path-tag">Homeowners &amp; landlords</span>
+            <span class="path-title">Lower your wildfire risk, <em>and your premium</em></span>
+            <span class="path-desc">Parcel-level risk score, ranked fixes, and proof of mitigation for your insurer.</span>
+            <span class="path-go" aria-hidden="true">→</span>
+          </a>
+          <a class="path" href="#for-operations">
+            <span class="path-tag">Operations · agencies, utilities &amp; fire managers</span>
+            <span class="path-title">Fire-spread forecasts <em>while the fire is moving</em></span>
+            <span class="path-desc">Run a reported ignition against live weather in seconds; re-run as it shifts.</span>
+            <span class="path-go" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </nav>
     </section>
-
-    <!-- ============ TRUST STRIP ============ -->
-    <div class="strip" aria-label="Focus areas">
-      <div class="container strip-inner">
-        <span>Wildfire hazard mapping</span>
-        <span>Homeowner risk &amp; insurance</span>
-        <span>Prescribed burn planning</span>
-        <span>Earth system AI</span>
-      </div>
-    </div>
 
     <!-- ============ STRATA (scroll-driven) ============ -->
     <section class="strata" id="layers">
@@ -341,22 +347,36 @@
           <h2>Faster models,<br /><em>real-world decisions.</em></h2>
         </div>
 
-        <div class="impact-grid">
-          <article class="impact reveal" style="--d:0">
+        <div class="impact-grid impact-grid-4">
+          <article class="impact reveal featured" id="for-homeowners" style="--d:0">
             <div class="impact-icon" aria-hidden="true">
               <svg viewBox="0 0 48 48"><path d="M8 24 24 10l16 14" /><path d="M13 20v18h22V20" /><path d="M21 38v-9h6v9" /></svg>
             </div>
-            <span class="tag">Homeowners</span>
+            <span class="tag">Homeowners &amp; landlords</span>
             <h3>Lower your risk, and your premium</h3>
-            <p>A risk score for your property that shows which steps matter most for your home, from defensible space to ember-resistant vents and roofing. You also get a clear record of the work you've done to bring to your insurer.</p>
+            <p>A risk score for each property, from a single home to a rental portfolio, that shows which steps cut risk the most: defensible space, ember-resistant vents, roofing. Every fix is documented, so you have evidence to bring to your insurer when you ask for a better rate or need to keep coverage.</p>
             <ul>
-              <li>Parcel-scale risk assessment</li>
-              <li>Mitigation actions ranked by impact</li>
-              <li>Documentation for insurance conversations</li>
+              <li>Parcel-scale risk score for one home or many</li>
+              <li>Mitigation actions ranked by risk reduced</li>
+              <li>Before-and-after reports for your insurer</li>
             </ul>
           </article>
 
-          <article class="impact reveal featured" style="--d:1">
+          <article class="impact reveal featured" id="for-operations" style="--d:1">
+            <div class="impact-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" /><path d="M24 8v6M24 34v6M8 24h6M34 24h6" /><path d="M24 24l7-5" /><circle cx="24" cy="24" r="2" /></svg>
+            </div>
+            <span class="tag">Operations · agencies, utilities &amp; fire managers</span>
+            <h3>Fire-spread forecasts while the fire is moving</h3>
+            <p>Run a reported ignition against the latest weather and get arrival times and perimeters in seconds instead of hours. Re-run as the wind shifts, compare an ensemble of outcomes, and plan evacuations, resources, and power shutoffs ahead of the front.</p>
+            <ul>
+              <li>Ignition-to-perimeter forecasts in seconds</li>
+              <li>Ensembles driven by FourCastNet weather (planned)</li>
+              <li>Arrival-time maps for evacuation timing</li>
+            </ul>
+          </article>
+
+          <article class="impact reveal" style="--d:2">
             <div class="impact-icon" aria-hidden="true">
               <svg viewBox="0 0 48 48"><path d="M24 6c4 7 10 10 10 19a10 10 0 0 1-20 0c0-5 3-7 4-11 2 3 3 4 6 5-1-5 0-9 0-13Z" /><path d="M8 42h32" /></svg>
             </div>
@@ -370,7 +390,7 @@
             </ul>
           </article>
 
-          <article class="impact reveal" style="--d:2">
+          <article class="impact reveal" style="--d:3">
             <div class="impact-icon" aria-hidden="true">
               <svg viewBox="0 0 48 48"><path d="M6 12l12-5 12 5 12-5v29l-12 5-12-5-12 5Z" /><path d="M18 7v29M30 12v29" /></svg>
             </div>
@@ -497,8 +517,8 @@
           <span class="kicker">08 · Contact</span>
           <h2>Help us map the risk<br /><em>before the fire does.</em></h2>
           <p class="section-intro">
-            We're looking for early partners: homeowners near Forest Park, land and forest managers,
-            insurers, researchers, and public agencies who want better wildfire data.
+            We're looking for early partners: homeowners and landlords near Forest Park, land and forest managers,
+            utilities, insurers, researchers, and public agencies who want better wildfire data.
           </p>
           <ul class="contact-meta">
             <li><span>Email</span><a href="mailto:hello@ai-strataflow.com">hello@ai-strataflow.com</a></li>
@@ -516,10 +536,12 @@
           <fieldset class="field chips">
             <legend>I'm a…</legend>
             <label><input type="radio" name="role" value="Homeowner" checked /><span>Homeowner</span></label>
+            <label><input type="radio" name="role" value="Landlord / property manager" /><span>Landlord</span></label>
             <label><input type="radio" name="role" value="Land / forest manager" /><span>Land manager</span></label>
             <label><input type="radio" name="role" value="Insurer" /><span>Insurer</span></label>
             <label><input type="radio" name="role" value="Researcher" /><span>Researcher</span></label>
             <label><input type="radio" name="role" value="Agency" /><span>Agency</span></label>
+            <label><input type="radio" name="role" value="Utility" /><span>Utility</span></label>
             <label><input type="radio" name="role" value="Investor" /><span>Investor</span></label>
           </fieldset>
           <label class="field"><span>How can we help?</span><textarea name="message" rows="4" required></textarea></label>
@@ -550,7 +572,8 @@
         <div>
           <h4>Solutions</h4>
           <a href="#hazard">Hazard maps</a>
-          <a href="#solutions">Homeowner risk</a>
+          <a href="#for-homeowners">Homeowner &amp; landlord risk</a>
+          <a href="#for-operations">Operational forecasting</a>
           <a href="#solutions">Prescribed burn planning</a>
         </div>
         <div>

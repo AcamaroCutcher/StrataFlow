@@ -813,14 +813,18 @@ body, .nav, .section-alt, .card, .impact, .principle, .form, .hud, .strip { tran
 }
 
 .hero-title {
-  font-size: clamp(2.6rem, 6.6vw, 5.8rem);
-  font-weight: 320;
-  font-variation-settings: "opsz" 144;
-  letter-spacing: -0.035em;
-  line-height: 1;
+  font-family: "Inter Tight", var(--f-body);
+  font-size: clamp(2.9rem, 7.4vw, 6.6rem);
+  font-weight: 620;
+  letter-spacing: -0.042em;
+  line-height: 1.02;
   color: var(--hero-ink);
   text-wrap: balance;
+  font-kerning: normal;
+  font-feature-settings: "ss01", "cv11", "calt";   /* open digits, single-storey a */
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
 }
+.hero-title .line { padding-bottom: .1em; margin-bottom: -.04em; }
 /* grain inside the solid line: texture layered over the ink colour, clipped to the glyphs */
 .hero-title .line:first-child > span {
   background: var(--ink-grain), linear-gradient(var(--hero-ink), var(--hero-ink));
@@ -829,11 +833,9 @@ body, .nav, .section-alt, .card, .impact, .principle, .form, .hud, .strip { tran
   -webkit-text-fill-color: transparent;
 }
 .hero-title em {
-  font-style: italic;
+  font-style: normal;
   font-weight: 380;
-  font-variation-settings: "opsz" 144;
-  letter-spacing: -0.025em;
-  padding-right: .08em;               /* keep the italic overhang inside the clip */
+  letter-spacing: -0.038em;
   background: var(--ink-grain), var(--fire-grad);
   background-size: 160px 160px, 100% 100%;
   -webkit-background-clip: text; background-clip: text;
@@ -842,6 +844,7 @@ body, .nav, .section-alt, .card, .impact, .principle, .form, .hud, .strip { tran
 
 .eyebrow { color: var(--ash); opacity: .8; letter-spacing: .14em; }
 
+.hero-content { max-width: 1120px; }
 .hero-sub {
   max-width: 600px;
   color: rgba(var(--fg-rgb), .76);
@@ -851,20 +854,130 @@ body, .nav, .section-alt, .card, .impact, .principle, .form, .hud, .strip { tran
 .hero-sub strong { color: var(--hero-ink); font-weight: 600; }
 
 .hero-spec {
-  display: grid; grid-template-columns: repeat(3, auto); justify-content: start;
-  margin: 28px 0 0; padding: 14px 0 0; gap: 0;
+  display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  margin: 30px 0 0; padding: 0; gap: 0;
   border-top: 1px solid var(--line);
-  max-width: 600px;
-  font-family: var(--f-mono); font-size: .72rem; letter-spacing: .02em;
+  max-width: 760px;
+  font-family: var(--f-mono); font-size: .88rem; line-height: 1.5; letter-spacing: .01em;
   opacity: 0; animation: fadeUp 1s var(--ease) .6s forwards;
 }
-.hero-spec div { padding: 0 22px; border-left: 1px solid var(--line); }
-.hero-spec div:first-child { padding-left: 0; border-left: 0; }
-.hero-spec dt { color: var(--kicker); text-transform: uppercase; letter-spacing: .14em; font-size: .62rem; margin-bottom: 4px; }
+.hero-spec div { padding: 14px 22px 14px 0; border-bottom: 1px solid var(--line); }
+.hero-spec div:nth-child(even) { padding: 14px 0 14px 22px; border-left: 1px solid var(--line); }
+.hero-spec dt { color: var(--kicker); text-transform: uppercase; letter-spacing: .12em; font-size: .72rem; margin-bottom: 6px; }
 .hero-spec dd { margin: 0; color: var(--ash); }
 
 @media (max-width: 700px) {
-  .hero-spec { grid-template-columns: 1fr; gap: 10px; }
-  .hero-spec div { padding: 0; border-left: 0; }
+  .hero-spec { grid-template-columns: 1fr; font-size: .8rem; }
+  .hero-spec div, .hero-spec div:nth-child(even) { padding: 12px 0; border-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .hero-spec { opacity: 1; animation: none; } }
+
+/* ---------- hero fits one laptop screen ---------- */
+.hero-title { font-size: clamp(2.6rem, min(7.4vw, 9.6vh), 6.6rem); }
+@media (min-width: 981px) {
+  .hero-content { padding-top: 96px; padding-bottom: 48px; }
+  .eyebrow { margin-bottom: 18px; }
+  .hero-title { margin-bottom: 18px; }
+  .hero-sub { max-width: 690px; line-height: 1.55; margin-bottom: 0; }
+  /* wide enough that each spec cell wraps to ≤ 2 lines, but clear of the HUD (280px + gutters) */
+  .hero-spec { max-width: min(920px, calc(100vw - 280px - var(--gutter) * 3 - 24px)); margin-top: 22px; }
+  .hero-spec div { padding-top: 11px; padding-bottom: 11px; }
+  .hero-spec div:nth-child(even) { padding-top: 11px; padding-bottom: 11px; }
+  .hero-spec dt { margin-bottom: 4px; }
+  .hero-ctas { margin-top: 24px; }
+}
+@media (min-width: 981px) and (max-height: 760px) {
+  .hero-content { padding-top: 84px; padding-bottom: 32px; }
+  .hero-sub { font-size: 1rem; }
+  .hero-spec { font-size: .82rem; }
+}
+
+/* ---------- audience banner: two paths under the hero ---------- */
+.paths { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--basalt); }
+.paths-inner { display: grid; grid-template-columns: 1fr 1fr; }
+.path {
+  position: relative; display: grid; gap: 6px; padding: 26px 64px 26px 0;
+  transition: background .4s var(--ease);
+}
+.path + .path { padding-left: 36px; border-left: 1px solid var(--line); }
+.path::before {                                   /* ember rule that grows on hover */
+  content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--fire-grad);
+  transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease);
+}
+.path:hover::before, .path:focus-visible::before { transform: scaleX(1); }
+.path:focus-visible { outline: 2px solid var(--ember); outline-offset: -2px; }
+.path-tag { font-family: var(--f-mono); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--kicker); }
+.path-title { font-family: "Inter Tight", var(--f-body); font-weight: 600; font-size: clamp(1.2rem, 1.9vw, 1.55rem); letter-spacing: -0.025em; line-height: 1.2; color: var(--hero-ink); }
+.path-title em { font-style: normal; font-weight: 450; background: var(--fire-grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.path-desc { font-size: .92rem; color: var(--ash-dim); max-width: 46ch; }
+.path-go {
+  position: absolute; right: 24px; top: 50%; width: 40px; height: 40px; margin-top: -20px;
+  display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line);
+  color: var(--ash); transition: transform .5s var(--ease), background .3s, color .3s, border-color .3s;
+}
+.path:hover .path-go { transform: translateX(6px); background: var(--ember); border-color: var(--ember); color: #fff; }
+
+/* solutions: four cards, 2 × 2; the two business lines lead */
+.impact-grid-4 { grid-template-columns: repeat(2, 1fr); }
+.impact { scroll-margin-top: 96px; }
+.impact .tag { color: var(--kicker); }
+:target.impact { border-color: var(--ember); box-shadow: 0 0 0 1px var(--ember); }
+
+@media (max-width: 980px) {
+  .paths-inner { grid-template-columns: 1fr; }
+  .path { padding: 22px 60px 22px 0; }
+  .path + .path { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+  .path-go { right: 0; }
+  .impact-grid-4 { grid-template-columns: 1fr; }
+}
+
+/* =========================================================
+   v6 — hero holds everything on one laptop screen:
+   headline, copy, spec row, CTAs and the two business paths
+   ========================================================= */
+.hero { flex-direction: column; align-items: stretch; }
+.hero-content { margin: auto 0; width: 100%; }
+.hero-spec { grid-template-columns: repeat(3, auto); justify-content: start; border-bottom: 0; }
+.hero-spec div, .hero-spec div:nth-child(even) { padding: 12px 26px 0; border-left: 1px solid var(--line); border-bottom: 0; }
+.hero-spec div:first-child { padding-left: 0; border-left: 0; }
+
+.paths-hero {
+  position: relative; z-index: 4; flex: none;
+  background: rgba(var(--bg-rgb), .82);
+  backdrop-filter: blur(12px) saturate(1.1); -webkit-backdrop-filter: blur(12px) saturate(1.1);
+  border-bottom: 0;
+  opacity: 0; animation: fadeUp 1s var(--ease) .85s forwards;
+}
+.paths-hero .path { padding-top: 18px; padding-bottom: 18px; gap: 4px; }
+.paths-hero .path-desc { max-width: none; font-size: .88rem; }
+.hero .scroll-cue { display: none; }
+
+@media (min-width: 981px) {
+  .hero-title { font-size: clamp(2.6rem, min(7vw, 8.4vh), 6.2rem); }
+  .hero-content { padding-top: 92px; padding-bottom: 20px; }
+  .hero-sub { max-width: 640px; }
+  .hero-ctas { margin-top: 22px; }
+  .hud { bottom: calc(var(--paths-h, 118px) + 20px); }
+}
+@media (min-width: 981px) and (max-height: 760px) {
+  .hero-content { padding-top: 80px; padding-bottom: 14px; }
+  .eyebrow { margin-bottom: 12px; }
+  .hero-title { margin-bottom: 12px; }
+  .hero-spec { margin-top: 14px; }
+  .hero-ctas { margin-top: 16px; }
+  .hero-ctas .btn { padding-top: 11px; padding-bottom: 11px; }
+  .paths-hero .path { padding-top: 13px; padding-bottom: 13px; }
+  .hud { display: none; }          /* too short for the live-scenario panel; the map stays interactive */
+}
+@media (max-width: 980px) {
+  .hero-spec { grid-template-columns: 1fr 1fr 1fr; }
+  .hero-spec div, .hero-spec div:nth-child(even) { padding: 10px 12px 0; }
+  .hero-spec div:first-child { padding-left: 0; }
+}
+@media (max-width: 640px) {
+  .hero-content { padding-bottom: 20px; }
+  .hud { position: relative; left: auto; right: auto; bottom: auto; width: auto; margin: 0 var(--gutter) 20px; }
+  .hero-spec { grid-template-columns: 1fr; }
+  .hero-spec div, .hero-spec div:nth-child(even) { padding: 8px 0 0; border-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .paths-hero { opacity: 1; animation: none; } }

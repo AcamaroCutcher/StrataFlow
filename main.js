@@ -55,6 +55,14 @@
     });
   });
 
+  /* ---------- hero: keep the live-scenario HUD just above the audience paths ---------- */
+  const heroPaths = document.querySelector(".paths-hero");
+  if (heroPaths && window.ResizeObserver) {
+    new ResizeObserver(([e]) => {
+      heroPaths.parentElement.style.setProperty("--paths-h", `${Math.round(e.target.offsetHeight)}px`);
+    }).observe(heroPaths);
+  }
+
   /* ---------- scroll-driven: journey line, photo bands, parallax, progress ---------- */
   const journey = $("journey");
   // --t: 0 → 1 as an element travels from the bottom of the viewport to the top
