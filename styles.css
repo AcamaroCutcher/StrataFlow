@@ -981,3 +981,16 @@ body, .nav, .section-alt, .card, .impact, .principle, .form, .hud, .strip { tran
   .hero-spec div, .hero-spec div:nth-child(even) { padding: 8px 0 0; border-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .paths-hero { opacity: 1; animation: none; } }
+
+/* ---------- v7 — logo: strata waves; the top two curl up into flame tongues, sparks rise ---------- */
+.brand-mark { width: 36px; height: 36px; }
+.brand-mark .st { stroke-width: 4.6; }
+.brand-mark .flame { stroke: none; transform-box: fill-box; transform-origin: 0% 100%; }
+.brand-mark .f-1 { fill: var(--ember); }
+.brand-mark .f-2 { fill: var(--ochre); }
+.brand-mark .sp-2 { opacity: .8; }
+.brand-mark .sp-3 { opacity: .55; }
+.brand:hover .brand-mark .flame { animation: lick 1.2s var(--ease) .15s; }
+.brand:hover .brand-mark .f-2 { animation-delay: .25s; }
+.brand:hover .brand-mark .sp-3 { animation: rise-spark 1.4s var(--ease) .4s; }
+@keyframes lick { 50% { transform: rotate(-4deg) scaleY(1.06); } }
