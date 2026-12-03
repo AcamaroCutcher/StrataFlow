@@ -715,6 +715,10 @@
     const CX = 206, CY = 62, CW = 136, S = 3, PX = CW * S;
     const mk = (L) => { const c = document.createElement("canvas"); c.width = c.height = PX; L.prepend(c); return c.getContext("2d"); };
     const [tCtx, fCtx, wCtx, xCtx, hCtx] = layers.map(mk);
+    // weather gets an opaque shaded-relief base under its (transparent) particle canvas
+    const wBase = document.createElement("canvas"); wBase.width = wBase.height = PX;
+    layers[2].prepend(wBase);
+    const wbCtx = wBase.getContext("2d");
 
     let eMin = Infinity, eMax = -Infinity;
     for (let y = CY; y < CY + CW; y++) for (let x = CX; x < CX + CW; x++) { const e = elev[y * GW + x]; if (e < eMin) eMin = e; if (e > eMax) eMax = e; }
@@ -861,6 +865,7 @@
     function newFire() {
       fireM.reset(WIND_FROM - 10 + Math.random() * 20, 1.3);
       fBuf.fill(0);
+      fctx2.clearRect(0, 0, PX, PX);   // paint() only redraws the new fire's bounding box, so wipe old scars
       const i = starts[(Math.random() * starts.length) | 0];
       fireM.ignite(i); fireM.ignite(i + 1); fireM.ignite(i + GW);
     }
@@ -874,6 +879,17 @@
         d[o] = wet ? v * 0.8 : v; d[o + 1] = wet ? v * 0.9 : v * 0.97; d[o + 2] = wet ? v * 1.15 : v * 0.92; d[o + 3] = 255;
       }
       b.putImageData(img, 0, 0);
+    }
+    function drawWindBase(dark) {
+      const img = wbCtx.createImageData(PX, PX), d = img.data;
+      const base = dark ? [30, 44, 58] : [214, 226, 236];
+      for (let py = 0; py < PX; py++) for (let px = 0; px < PX; px++) {
+        const o = (py * PX + px) * 4, wet = fuel[cellOf(px, py)] === 0;
+        const sh = 0.7 + 0.5 * bil(shade, gxOf(px), CY + (py + 0.5) / S - 0.5);
+        const k = wet ? (dark ? 0.8 : 0.93) : sh;
+        d[o] = base[0] * k; d[o + 1] = base[1] * k; d[o + 2] = Math.min(255, base[2] * k * (wet ? 1.08 : 1)); d[o + 3] = 255;
+      }
+      wbCtx.putImageData(img, 0, 0);
     }
     let fFrame = 0;
     function drawFire(dark) {
@@ -889,14 +905,14 @@
     function snapshotSwatches() {
       layers.forEach((L, i) => {
         const sw = swatches[i]; if (!sw) return;
-        try { sw.style.backgroundImage = `url(${L.querySelector("canvas").toDataURL("image/png")})`; sw.style.backgroundSize = "cover"; sw.style.backgroundPosition = "center"; }
+        try { sw.style.backgroundImage = `url(${L.querySelector("canvas:last-of-type").toDataURL("image/png")})`; sw.style.backgroundSize = "cover"; sw.style.backgroundPosition = "center"; }
         catch (e) { /* tainted canvas (file://): keep CSS swatch */ }
       });
     }
 
     function drawStatic() {
       const dark = isDark();
-      drawTerrain(dark); drawFuels(dark); drawFireBase(dark); drawHazard(dark);
+      drawTerrain(dark); drawFuels(dark); drawWindBase(dark); drawFireBase(dark); drawHazard(dark);
       wCtx.clearRect(0, 0, PX, PX);
       for (let k = 0; k < 40; k++) stepWind(dark, true);
       drawFire(dark);
@@ -905,15 +921,17 @@
 
     /* ---- scroll: lift layers apart ---- */
     let p = 0;
+    const LAYER_GAP = 52;   // keep in sync with --gap in styles.css
     function onScroll() {
       const vh = window.innerHeight, r = section.getBoundingClientRect();
       p = reduceMotion ? 1 : Math.min(1, Math.max(0, -r.top / (r.height - vh)));
       stack.style.setProperty("--p", p.toFixed(4));
-      const lift4 = Math.min(1, Math.max(0, p * 5 - 4));
-      stack.style.setProperty("--core-h", `${48 + lift4 * 160}px`);
-      const active = Math.min(4, Math.floor(p * 5));
-      // only layers that have been revealed catch the pointer; faded ones let it fall through
-      layers.forEach((L, i) => L.classList.toggle("dormant", i > 0 && p * 5 - i < 0.35));
+      // layer i drops into place over p ∈ [(i-0.5)/6, (i+0.5)/6]; the full stack holds for the last quarter
+      const landed = Math.min(4, Math.max(0, p * 6 - 0.5));
+      stack.style.setProperty("--core-h", `${Math.max(12, landed * LAYER_GAP)}px`);
+      const active = Math.min(4, Math.floor(p * 6));
+      // only layers that have landed catch the pointer; incoming ones let it fall through
+      layers.forEach((L, i) => L.classList.toggle("dormant", i > 0 && p * 6 - i < 0.1));
       legend.forEach((li) => {
         const i = +li.dataset.i;
         li.classList.toggle("on", i <= active);
@@ -928,13 +946,13 @@
     /* ---- focus a layer from the legend (hover / keyboard) and jump to it (click) ---- */
     function setFocus(i) {
       stack.classList.toggle("has-focus", i !== null);
-      layers.forEach((L, k) => L.classList.toggle("focus", k === i));
+      layers.forEach((L, k) => { L.classList.toggle("focus", k === i); L.classList.toggle("above", i !== null && k > i); });
       legend.forEach((li) => li.classList.toggle("hover", +li.dataset.i === i));
       if (readoutEl) readoutEl.querySelectorAll("[data-i]").forEach((r) => r.classList.toggle("hl", +r.dataset.i === i));
     }
     function jumpTo(i) {
       const top = window.scrollY + section.getBoundingClientRect().top;
-      const target = top + ((i + 0.55) / 5) * (section.offsetHeight - window.innerHeight);
+      const target = top + ((i + 0.75) / 6) * (section.offsetHeight - window.innerHeight);
       window.scrollTo({ top: target, behavior: reduceMotion ? "auto" : "smooth" });
     }
     legend.forEach((li) => {
