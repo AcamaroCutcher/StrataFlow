@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>StrataFlow · AI Wildfire & Earth System Modeling</title>
-  <meta name="description" content="StrataFlow builds fast AI surrogate wildfire models, starting with Forest Park in Portland, Oregon, for hazard mapping, homeowner risk reduction, and prescribed burn planning." />
+  <meta name="description" content="StrataFlow builds AI surrogate wildfire models that run in seconds instead of hours, starting with Forest Park in Portland, Oregon: hazard maps, homeowner risk, and prescribed burn planning." />
   <meta property="og:title" content="StrataFlow · AI Wildfire & Earth System Modeling" />
   <meta property="og:description" content="Fast AI surrogate wildfire models for Portland's Forest Park, and a path toward modeling Earth and beyond." />
   <meta property="og:url" content="https://ai-strataflow.com" />
@@ -30,11 +30,14 @@
   <header class="nav" id="nav">
     <a href="#top" class="brand" aria-label="StrataFlow home">
       <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-        <path d="M3 22c5-4 9-4 13 0s8 4 13 0" />
-        <path d="M3 16c5-4 9-4 13 0s8 4 13 0" />
-        <path d="M3 10c5-4 9-4 13 0s8 4 13 0" class="ember" />
+        <path class="st st-4" d="M5.81 24.6c3.06 -2.7 6.13 -2.7 9.19 0s6.13 2.7 9.19 0" />
+        <path class="st st-3" d="M3.47 19.7c3.84 -2.7 7.69 -2.7 11.53 0s7.69 2.7 11.53 0" />
+        <path class="st st-2" d="M3.47 14.7c3.84 -2.7 7.69 -2.7 11.53 0s7.69 2.7 11.53 0" />
+        <path class="st st-1" d="M5.81 9.8c3.06 -2.7 6.13 -2.7 9.19 0 3.49 2.11 6.8 2.16 10.29 -0.9" />
+        <circle class="spark sp-1" cx="28.3" cy="6.3" r="1.75" />
+        <circle class="spark sp-2" cx="29.9" cy="2.2" r="1.05" />
       </svg>
-      <span>StrataFlow</span>
+      <span>Strata<em>Flow</em></span>
     </a>
     <nav class="nav-links" aria-label="Primary">
       <a href="#layers">Layers</a>
@@ -67,9 +70,9 @@
           <span class="line"><span><em>Our models</em> move faster.</span></span>
         </h1>
         <p class="hero-sub">
-          StrataFlow is building AI surrogate wildfire models, starting with <strong>Forest Park</strong>,
-          one of the largest urban forests in the United States. Our models turn hours of physics
-          simulation into seconds, so homeowners, land managers and communities can act on wildfire risk before a fire starts.
+          StrataFlow builds AI models that learn wildfire physics and run it in seconds instead of hours.
+          We're starting with <strong>Forest Park</strong>, one of the largest urban forests in the United States,
+          so homeowners, land managers, and communities can act on risk before a fire starts.
         </p>
         <div class="hero-ctas">
           <a href="#hazard" class="btn">Explore the hazard map</a>
@@ -87,7 +90,7 @@
         <div class="hud-row"><span>Area burned</span><b id="hud-burned">0 ac</b></div>
         <div class="hud-cursor" id="hud-cursor">Hover the map for terrain data</div>
         <div class="hud-scale"><span class="bar" id="hud-scale"></span><span id="hud-scale-label">1 km</span></div>
-        <p class="hud-hint">Click the forest to start an ignition</p>
+        <p class="hud-hint">Click or drag on the forest to ignite</p>
       </aside>
 
       <a href="#layers" class="scroll-cue" aria-label="Scroll to content"><span></span></a>
@@ -111,15 +114,15 @@
             <span class="kicker">01 · The layers</span>
             <h2>Every fire is a<br /><em>stack of strata.</em></h2>
             <p class="section-intro">
-              Our models read the landscape the way fire does: one layer at a time, all interacting at once.
-              These are real layers for the northern ridge of Forest Park.
+              Fire doesn't respond to one thing. It responds to slope, fuel, and wind all at once, and our
+              models read the landscape the same way. Below are real data layers for the northern ridge of Forest Park.
             </p>
             <ul class="strata-legend" id="strata-legend">
-              <li data-i="4"><span class="swatch s-hazard"></span><div><b>Hazard map</b><small>The output: where risk concentrates, block by block</small></div></li>
-              <li data-i="3"><span class="swatch s-fire"></span><div><b>Fire behavior</b><small>Spread rate and arrival time across the ridge</small></div></li>
-              <li data-i="2"><span class="swatch s-wind"></span><div><b>Weather</b><small>East wind, sped up and steered by the terrain</small></div></li>
+              <li data-i="4"><span class="swatch s-hazard"></span><div><b>Hazard map</b><small>The result: where risk concentrates, block by block</small></div></li>
+              <li data-i="3"><span class="swatch s-fire"></span><div><b>Fire behavior</b><small>How fast it spreads and when it arrives</small></div></li>
+              <li data-i="2"><span class="swatch s-wind"></span><div><b>Weather</b><small>East wind, sped up and bent by the ridges</small></div></li>
               <li data-i="1"><span class="swatch s-fuel"></span><div><b>Fuels</b><small>Douglas-fir canopy, grass, shrub, and homes</small></div></li>
-              <li data-i="0"><span class="swatch s-terrain"></span><div><b>Terrain</b><small>Elevation, slope, and ridgelines</small></div></li>
+              <li data-i="0"><span class="swatch s-terrain"></span><div><b>Terrain</b><small>Elevation, slope, and the shape of the ridge</small></div></li>
             </ul>
             <p class="strata-hint">Hover the stack to drill a core sample · click a layer to jump to it</p>
           </div>
@@ -148,6 +151,17 @@
       </div>
     </section>
 
+    <!-- ============ PHOTO BAND ============ -->
+    <section class="photo-band" data-scroll aria-label="Forest Park · Portland, Oregon">
+      <div class="pb-media"><img src="assets/photos/forest-park-canopy-1280.webp" srcset="assets/photos/forest-park-canopy-1280.webp 1280w, assets/photos/forest-park-canopy-2400.webp 2400w" sizes="100vw" alt="Sunlight through tall maples and Douglas-firs along a trail in Forest Park, Portland" loading="lazy" decoding="async" style="object-position:center 40%" /></div>
+      <div class="pb-scrim" aria-hidden="true"></div>
+      <div class="container pb-content">
+        <p class="pb-kicker">Forest Park · Portland, Oregon</p>
+        <p class="pb-quote">More than 5,000 acres of forest, <em>inside the city limits.</em></p>
+      </div>
+      <a class="pb-credit" href="https://commons.wikimedia.org/wiki/File:Forest_Park,_Portland,_Oregon_(2013-09-09_15.01.47_by_Jon_Roberts).jpg" target="_blank" rel="noopener">Photo: Jon Roberts · CC BY-SA 2.0</a>
+    </section>
+
     <!-- ============ PROBLEM ============ -->
     <section class="section" id="problem">
       <div class="container">
@@ -159,19 +173,19 @@
         <div class="problem-grid">
           <div class="problem-lead reveal">
             <p class="big">
-              Forest Park covers more than 5,000 acres of continuous Douglas-fir forest inside Portland's
+              Forest Park is more than 5,000 acres of continuous Douglas-fir forest inside Portland's
               city limits, and thousands of homes line its edge.
             </p>
             <p>
               That edge, where homes meet wildland, is where wildfire risk is highest and hardest to predict.
-              Late-summer east winds from the Columbia River Gorge bring hot, dry air over the Tualatin Mountains,
-              and a warming climate is making those days more frequent. The tools for understanding this risk
-              have not caught up.
+              In late summer, east winds pour out of the Columbia River Gorge and push hot, dry air over the
+              Tualatin Mountains. A warming climate is making those days more common. The tools for
+              understanding this risk haven't kept up.
             </p>
             <figure class="stat-figs">
               <div><b>5,000+</b><span>acres of urban forest</span></div>
               <div><b>80+ mi</b><span>of trails and fire lanes</span></div>
-              <div><b>1</b><span>ridge, many neighborhoods</span></div>
+              <div><b>8+ mi</b><span>of ridgeline above the city</span></div>
             </figure>
           </div>
 
@@ -179,17 +193,17 @@
             <article class="card reveal" style="--d:0">
               <span class="card-num">A</span>
               <h3>Physics is slow</h3>
-              <p>High-fidelity fire spread models can take hours per scenario. That's too slow to explore the thousands of weather and ignition combinations that real risk depends on.</p>
+              <p>High-fidelity fire models can take hours to run a single scenario. Real risk depends on thousands of combinations of weather and ignition point, and there isn't time to run them all.</p>
             </article>
             <article class="card reveal" style="--d:1">
               <span class="card-num">B</span>
               <h3>Maps are coarse</h3>
-              <p>Most hazard maps are drawn at regional scale. They can't tell one hillside street from the next, or one property from its neighbor.</p>
+              <p>Most hazard maps are drawn at regional scale. They can't tell one hillside street from the next, let alone one house from its neighbor.</p>
             </article>
             <article class="card reveal" style="--d:2">
               <span class="card-num">C</span>
               <h3>Costs are rising</h3>
-              <p>Wildfire insurance premiums are climbing, and homeowners have little data to show that the mitigation work they've done actually lowered their risk.</p>
+              <p>Wildfire insurance premiums keep climbing, and homeowners have little evidence that the mitigation work they've done actually lowered their risk.</p>
             </article>
           </div>
         </div>
@@ -203,9 +217,9 @@
           <span class="kicker">03 · Our approach</span>
           <h2>Teach a neural network<br /><em>to think like the physics.</em></h2>
           <p class="section-intro">
-            A <strong>surrogate model</strong> learns to reproduce the output of slow, physics-based fire
-            simulations. Once it's trained, it can predict how a fire will spread in a fraction of the time,
-            which makes it practical to test thousands of what-if scenarios.
+            A <strong>surrogate model</strong> is a neural network trained to reproduce the results of slow,
+            physics-based fire simulations. Once trained, it predicts how a fire will spread in a fraction
+            of the time, so testing thousands of what-if scenarios becomes practical.
           </p>
         </div>
 
@@ -213,22 +227,22 @@
           <li class="step reveal" style="--d:0">
             <span class="step-idx">01</span>
             <h3>Ingest</h3>
-            <p>LiDAR terrain, vegetation and fuel maps, weather records, and historical fire perimeters for the Forest Park region.</p>
+            <p>Gather LiDAR terrain, vegetation and fuel maps, weather records, and historical fire perimeters for the Forest Park region.</p>
           </li>
           <li class="step reveal" style="--d:1">
             <span class="step-idx">02</span>
             <h3>Simulate</h3>
-            <p>Run physics-based spread models across a large library of ignitions, wind, and fuel-moisture conditions.</p>
+            <p>Run physics-based spread models across a large library of ignition points, winds, and fuel-moisture conditions.</p>
           </li>
           <li class="step reveal" style="--d:2">
             <span class="step-idx">03</span>
             <h3>Learn</h3>
-            <p>Train a neural surrogate on those simulations so it emulates the physics while running orders of magnitude faster.</p>
+            <p>Train a neural network on those runs until it reproduces the physics, at a small fraction of the cost.</p>
           </li>
           <li class="step reveal" style="--d:3">
             <span class="step-idx">04</span>
             <h3>Deliver</h3>
-            <p>Generate spread forecasts, burn-probability maps, and property-level risk in seconds instead of hours.</p>
+            <p>Produce spread forecasts, burn-probability maps, and property-level risk in seconds instead of hours.</p>
           </li>
           <span class="pipeline-line" aria-hidden="true"><span></span></span>
         </ol>
@@ -256,9 +270,9 @@
           <span class="kicker">04 · Hazard mapping</span>
           <h2>Thousands of fires,<br /><em>one map of risk.</em></h2>
           <p class="section-intro">
-            A hazard map comes from simulating many fires under realistic weather and counting how often each
-            patch of ground burns. Drag the slider to compare Forest Park's terrain with a burn-probability
-            map built from <strong id="hz-fires">2,400</strong> simulated fires.
+            To build a hazard map, simulate many fires under realistic weather and count how often each patch
+            of ground burns. Drag the slider to compare Forest Park's terrain with a burn-probability map built
+            from <strong id="hz-fires">2,400</strong> simulated fires.
           </p>
         </div>
 
@@ -294,12 +308,23 @@
               <div><dt>Real</dt><dd>terrain &amp; land cover for the area</dd></div>
             </dl>
             <p class="fine">
-              Preview built with a simplified spread model, not our production surrogate. It is not for
+              This preview uses a simplified spread model, not our production surrogate, and is not for
               operational or insurance decisions. Production maps will use LiDAR-derived fuels at parcel resolution.
             </p>
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- ============ PHOTO BAND ============ -->
+    <section class="photo-band pb-right" data-scroll aria-label="Prescribed fire · Siuslaw National Forest, Oregon">
+      <div class="pb-media"><img src="assets/photos/prescribed-burn-1280.webp" srcset="assets/photos/prescribed-burn-1280.webp 1280w, assets/photos/prescribed-burn-2400.webp 2400w" sizes="100vw" alt="A firefighter walks a line of prescribed fire through dry grass in Oregon" loading="lazy" decoding="async" style="object-position:center 60%" /></div>
+      <div class="pb-scrim" aria-hidden="true"></div>
+      <div class="container pb-content">
+        <p class="pb-kicker">Prescribed fire · Siuslaw National Forest, Oregon</p>
+        <p class="pb-quote">Fire is also a tool. <em>Used well, it makes forests safer.</em></p>
+      </div>
+      <a class="pb-credit" href="https://commons.wikimedia.org/wiki/File:Siuslaw_Oregon_Dunes_Prescribed_Burn_2022_(52621633821).jpg" target="_blank" rel="noopener">Photo: USDA Forest Service · public domain</a>
     </section>
 
     <!-- ============ SOLUTIONS ============ -->
@@ -317,7 +342,7 @@
             </div>
             <span class="tag">Homeowners</span>
             <h3>Lower your risk, and your premium</h3>
-            <p>Property-level risk scores that show which mitigation steps matter most for your home, such as defensible space, ember-resistant vents, and roofing. You also get a clear record of that work to bring to your insurer when you ask about premium reductions.</p>
+            <p>A risk score for your property that shows which steps matter most for your home, from defensible space to ember-resistant vents and roofing. You also get a clear record of the work you've done to bring to your insurer.</p>
             <ul>
               <li>Parcel-scale risk assessment</li>
               <li>Mitigation actions ranked by impact</li>
@@ -331,7 +356,7 @@
             </div>
             <span class="tag">Forest managers</span>
             <h3>Plan prescribed burns with confidence</h3>
-            <p>Test a prescribed burn plan against forecast weather before anyone lights a match. Explore burn windows, containment lines, and escape scenarios in minutes, so landowners and agencies can reduce fuels safely.</p>
+            <p>Test a prescribed burn plan against the forecast before anyone lights a match. Compare burn windows, containment lines, and escape scenarios in minutes, so landowners and agencies can reduce fuels safely.</p>
             <ul>
               <li>Burn-window scenario testing</li>
               <li>Escape-risk and containment analysis</li>
@@ -345,7 +370,7 @@
             </div>
             <span class="tag">Communities & agencies</span>
             <h3>High-resolution hazard maps</h3>
-            <p>Burn-probability and intensity maps built from thousands of simulated fires, fine enough to inform evacuation planning, fuel breaks, and where to invest in mitigation first.</p>
+            <p>Burn-probability and intensity maps built from thousands of simulated fires, detailed enough to guide evacuation planning, fuel breaks, and where to invest in mitigation first.</p>
             <ul>
               <li>Burn probability &amp; intensity layers</li>
               <li>Neighborhood-scale resolution</li>
@@ -364,9 +389,14 @@
             <span class="kicker">06 · Company</span>
             <h2>Built in Portland,<br /><em>for the forest next door.</em></h2>
             <p class="section-intro">
-              StrataFlow is a Portland, Oregon company that builds AI models of physical systems. We're starting
-              with the wildfire risk in our own backyard, because the best way to earn trust is to be useful where you live.
+              StrataFlow is a Portland company that builds AI models of physical systems. We're starting with
+              the wildfire risk in our own backyard, because the best way to earn trust is to be useful where you live.
             </p>
+
+            <figure class="photo-card reveal">
+              <div class="pc-media"><img src="assets/photos/leif-erikson-view-1280.webp" srcset="assets/photos/leif-erikson-view-1280.webp 1280w, assets/photos/leif-erikson-view-2400.webp 2400w" sizes="(max-width: 980px) 92vw, 560px" alt="Portland's riverfront rail yards and the Willamette River seen through trees from Leif Erikson Drive in Forest Park" loading="lazy" decoding="async" /></div>
+              <figcaption>The city from inside the park: the Willamette and Portland's riverfront, seen from Leif Erikson Drive. <a href="https://commons.wikimedia.org/wiki/File:View_from_Leif_Erikson_Drive,_Forest_Park,_Portland_Oregon_02.jpg" target="_blank" rel="noopener">Photo: Joe Mabel · CC BY-SA 3.0</a></figcaption>
+            </figure>
 
             <div class="focus-card">
               <div class="focus-head"><span class="live"></span> Current focus · Forest Park pilot</div>
@@ -383,22 +413,22 @@
             <article class="principle reveal" style="--d:0">
               <span>01</span>
               <h3>Physics first</h3>
-              <p>Our AI is trained on physically grounded simulations and checked against them. It is not a black box fit to guesses.</p>
+              <p>Our models learn from physics-based simulations and are checked against them. No black boxes fit to guesses.</p>
             </article>
             <article class="principle reveal" style="--d:1">
               <span>02</span>
               <h3>Validated against reality</h3>
-              <p>Models are tested against observed fire behavior and established tools before anyone relies on them.</p>
+              <p>We test every model against observed fire behavior and established tools before anyone relies on it.</p>
             </article>
             <article class="principle reveal" style="--d:2">
               <span>03</span>
               <h3>Honest about uncertainty</h3>
-              <p>Every map and score comes with how confident we are, not just a color.</p>
+              <p>Every map and score says how confident we are, not just what color it is.</p>
             </article>
             <article class="principle reveal" style="--d:3">
               <span>04</span>
               <h3>Local before global</h3>
-              <p>Get one forest right, earn trust, then scale to regions, Earth systems, and beyond.</p>
+              <p>Get one forest right and earn trust. Then scale to regions, Earth systems, and beyond.</p>
             </article>
           </div>
         </div>
@@ -406,16 +436,16 @@
     </section>
 
     <!-- ============ VISION ============ -->
-    <section class="section vision" id="vision">
+    <section class="section vision" id="vision" data-scroll>
+      <div class="vision-bg" aria-hidden="true"><img src="assets/photos/pnw-night-iss-1280.webp" srcset="assets/photos/pnw-night-iss-1280.webp 1280w, assets/photos/pnw-night-iss-2400.webp 2400w" sizes="100vw" alt="" loading="lazy" decoding="async" /></div>
       <div class="stars" aria-hidden="true"></div>
       <div class="container">
         <div class="section-head reveal">
           <span class="kicker">07 · The vision</span>
           <h2>From one forest<br /><em>to other worlds.</em></h2>
           <p class="section-intro">
-            Wildfire is our first problem, not our last. The tools we're building now are the same ones
-            needed to model atmospheres, oceans, and climates on Earth and beyond: they learn complex physical
-            systems and then run them fast.
+            Wildfire is our first problem, not our last. The same approach, learning a complex physical system
+            and then running it fast, applies to atmospheres, oceans, and climates on Earth and beyond.
           </p>
         </div>
 
@@ -433,7 +463,7 @@
             <div class="body b-region" aria-hidden="true"></div>
             <span class="stop-phase">Next</span>
             <h3>Pacific Northwest</h3>
-            <p>Scale across the Portland metro and the wider Cascades, where wildland meets city.</p>
+            <p>Expand across the Portland metro and the wider Cascades, wherever wildland meets city.</p>
           </div>
 
           <div class="stop reveal" style="--d:2">
@@ -447,7 +477,7 @@
             <div class="body b-mars" aria-hidden="true"><div class="b-sun"></div></div>
             <span class="stop-phase">Beyond</span>
             <h3>Planetary &amp; solar</h3>
-            <p>Simulating Martian weather and dust storms, and forecasting solar flares and space weather.</p>
+            <p>Martian weather and dust storms, solar flares, and space weather.</p>
           </div>
         </div>
       </div>
@@ -461,7 +491,7 @@
           <span class="kicker">08 · Contact</span>
           <h2>Help us map the risk<br /><em>before the fire does.</em></h2>
           <p class="section-intro">
-            We're looking for early partners: Forest Park–area homeowners, land and forest managers,
+            We're looking for early partners: homeowners near Forest Park, land and forest managers,
             insurers, researchers, and public agencies who want better wildfire data.
           </p>
           <ul class="contact-meta">
@@ -500,9 +530,14 @@
         <div class="footer-brand">
           <span class="brand small">
             <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-              <path d="M3 22c5-4 9-4 13 0s8 4 13 0" /><path d="M3 16c5-4 9-4 13 0s8 4 13 0" /><path d="M3 10c5-4 9-4 13 0s8 4 13 0" class="ember" />
+              <path class="st st-4" d="M5.81 24.6c3.06 -2.7 6.13 -2.7 9.19 0s6.13 2.7 9.19 0" />
+              <path class="st st-3" d="M3.47 19.7c3.84 -2.7 7.69 -2.7 11.53 0s7.69 2.7 11.53 0" />
+              <path class="st st-2" d="M3.47 14.7c3.84 -2.7 7.69 -2.7 11.53 0s7.69 2.7 11.53 0" />
+              <path class="st st-1" d="M5.81 9.8c3.06 -2.7 6.13 -2.7 9.19 0 3.49 2.11 6.8 2.16 10.29 -0.9" />
+              <circle class="spark sp-1" cx="28.3" cy="6.3" r="1.75" />
+              <circle class="spark sp-2" cx="29.9" cy="2.2" r="1.05" />
             </svg>
-            StrataFlow
+            <span>Strata<em>Flow</em></span>
           </span>
           <p>AI for wildfire and Earth system modeling. Portland, Oregon.</p>
         </div>
@@ -522,6 +557,11 @@
       </div>
       <div class="footer-bottom">
         <span>© <span id="year">2026</span> StrataFlow · ai-strataflow.com</span>
+        <span class="attrib">Photos via Wikimedia Commons:
+          <a href="https://commons.wikimedia.org/wiki/File:Forest_Park,_Portland,_Oregon_(2013-09-09_15.01.47_by_Jon_Roberts).jpg" target="_blank" rel="noopener">Jon Roberts</a> (<a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>),
+          <a href="https://commons.wikimedia.org/wiki/File:View_from_Leif_Erikson_Drive,_Forest_Park,_Portland_Oregon_02.jpg" target="_blank" rel="noopener">Joe Mabel</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>),
+          <a href="https://commons.wikimedia.org/wiki/File:Siuslaw_Oregon_Dunes_Prescribed_Burn_2022_(52621633821).jpg" target="_blank" rel="noopener">USDA Forest Service</a> and
+          <a href="https://commons.wikimedia.org/wiki/File:ISS-65_Northwest_America_at_night,_city_lights.jpg" target="_blank" rel="noopener">NASA</a> (public domain). Images resized and cropped.</span>
         <span class="attrib">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors (ODbL) · Elevation: <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">AWS Terrain Tiles</a></span>
       </div>
     </div>

@@ -55,15 +55,32 @@
     });
   });
 
-  /* ---------- scroll-driven: journey line ---------- */
+  /* ---------- scroll-driven: journey line, photo bands, parallax, progress ---------- */
   const journey = $("journey");
+  // --t: 0 → 1 as an element travels from the bottom of the viewport to the top
+  // --reveal: 0 → 1 as an element's top edge rises from the bottom to 45% of the viewport
+  const scrollEls = [...document.querySelectorAll("[data-scroll], .section-alt")];
+  const clamp01 = (v) => Math.min(1, Math.max(0, v));
   let ticking = false;
   function onScrollFX() {
     ticking = false;
-    if (!journey) return;
-    const vh = window.innerHeight, r = journey.getBoundingClientRect();
-    const jp = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.3)));
-    journey.style.setProperty("--jp", reduceMotion ? 1 : jp.toFixed(3));
+    const vh = window.innerHeight;
+    if (journey) {
+      const r = journey.getBoundingClientRect();
+      const jp = clamp01((vh * 0.85 - r.top) / (r.height + vh * 0.3));
+      journey.style.setProperty("--jp", reduceMotion ? 1 : jp.toFixed(3));
+    }
+    if (nav) {
+      const max = document.documentElement.scrollHeight - vh;
+      nav.style.setProperty("--sp", max > 0 ? (window.scrollY / max).toFixed(4) : 0);
+    }
+    if (reduceMotion) return;
+    for (const el of scrollEls) {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) continue;
+      el.style.setProperty("--t", clamp01((vh - r.top) / (vh + r.height)).toFixed(4));
+      el.style.setProperty("--reveal", clamp01((vh - r.top) / (vh * 0.55)).toFixed(4));
+    }
   }
   window.addEventListener("scroll", () => {
     if (!ticking) { ticking = true; requestAnimationFrame(onScrollFX); }

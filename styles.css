@@ -13,6 +13,7 @@
   --ash-dim: #5a5f57;         /* secondary text */
   --ochre: #a86c0a;
   --ember: #e8561c;
+  --water: #3b6e8f;
   --ember-deep: #c2410c;
   --kicker: #c2410c;
   --line: rgba(29, 33, 30, 0.13);
@@ -49,6 +50,7 @@
   --ash-dim: #a9a597;
   --ochre: #d9a441;
   --ember: #ff6a2b;
+  --water: #6f9fc0;
   --kicker: #ff6a2b;
   --line: rgba(var(--fg-rgb),0.12);
   --bg-rgb: 12, 14, 13;
@@ -125,12 +127,21 @@ body::after {
 }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--f-display); font-size: 1.3rem; letter-spacing: -0.01em; }
 .brand.small { font-size: 1.05rem; color: var(--ash); }
-.brand-mark { width: 28px; height: 28px; fill: none; stroke: var(--sage); stroke-width: 2.2; stroke-linecap: round; }
-.brand-mark path:nth-child(2) { stroke: var(--ochre); }
-.brand-mark .ember { stroke: var(--ember); }
-.brand:hover .brand-mark path { animation: wave 1.2s var(--ease); }
-.brand-mark path:nth-child(2) { animation-delay: .08s; }
-.brand-mark path:nth-child(3) { animation-delay: .16s; }
+.brand em { font-style: italic; font-weight: 400; color: var(--ember); margin-left: .02em; }
+.brand-mark { width: 32px; height: 32px; fill: none; stroke-width: 2.6; stroke-linecap: round; overflow: visible; }
+.brand-mark .st-1 { stroke: var(--ember); }   /* fire */
+.brand-mark .st-2 { stroke: var(--ochre); }   /* air & heat */
+.brand-mark .st-3 { stroke: var(--sage); }    /* land */
+.brand-mark .st-4 { stroke: var(--water); }   /* water */
+.brand-mark .spark { fill: var(--ember); stroke: none; transform-box: fill-box; transform-origin: center; }
+.brand-mark .sp-2 { opacity: .7; }
+.brand:hover .brand-mark .st { animation: wave 1.2s var(--ease); }
+.brand:hover .brand-mark .st-3 { animation-delay: .07s; }
+.brand:hover .brand-mark .st-2 { animation-delay: .14s; }
+.brand:hover .brand-mark .st-1 { animation-delay: .21s; }
+.brand:hover .brand-mark .spark { animation: rise-spark 1.4s var(--ease) .2s; }
+.brand:hover .brand-mark .sp-2 { animation-delay: .3s; }
+@keyframes rise-spark { 40% { transform: translate(1px, -3px) scale(.75); opacity: .35; } 41% { transform: translate(0, 2px) scale(.4); opacity: 0; } }
 @keyframes wave { 50% { transform: translateY(-2px); } }
 .nav-links { display: flex; gap: 28px; font-size: .9rem; color: var(--ash-dim); }
 .nav-links a { position: relative; transition: color .2s; }
@@ -681,3 +692,103 @@ body, .nav, .section-alt, .card, .impact, .principle, .form, .hud, .strip { tran
   .core-readout, .strata-hint { display: none; }
 }
 .stack .layer.dormant { pointer-events: none; }
+
+/* =========================================================
+   v4 — photography, topographic texture, scroll transitions
+   ========================================================= */
+
+/* scroll progress line under the nav */
+.nav::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+  background: linear-gradient(90deg, var(--sage), var(--ochre), var(--ember));
+  transform: scaleX(var(--sp, 0)); transform-origin: left; pointer-events: none;
+}
+
+/* real Forest Park contours behind the alternate sections */
+.section-alt { overflow: hidden; }
+.section-alt::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: var(--ash); opacity: .07;
+  -webkit-mask: url("assets/contours.webp") center / cover no-repeat;
+          mask: url("assets/contours.webp") center / cover no-repeat;
+  transform: translate3d(0, calc((var(--t, .5) - .5) * -60px), 0) scale(1.08);
+}
+:root[data-theme="dark"] .section-alt::before { opacity: .1; }
+.section-alt > .container { position: relative; }
+
+/* full-bleed photo bands: clip-path opens and the image settles as they scroll in */
+.photo-band {
+  --r: var(--reveal, 1);
+  position: relative; height: min(84vh, 820px); min-height: 440px; overflow: hidden;
+  display: flex; align-items: flex-end; background: #0c0e0d; color: #f3efe6;
+  clip-path: inset(calc((1 - var(--r)) * 8%) calc((1 - var(--r)) * 5%) round calc((1 - var(--r)) * 32px));
+}
+.pb-media {
+  position: absolute; inset: -10% 0;
+  transform: translate3d(0, calc((var(--t, .5) - .5) * -12%), 0) scale(calc(1.14 - var(--r) * .1));
+  will-change: transform;
+}
+.pb-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pb-scrim { position: absolute; inset: 0; background:
+  radial-gradient(ellipse 70% 60% at 22% 78%, rgba(10,12,11,.62), rgba(10,12,11,0) 70%),
+  linear-gradient(180deg, rgba(10,12,11,.25) 0%, rgba(10,12,11,0) 30%, rgba(10,12,11,.3) 60%, rgba(10,12,11,.8) 100%); }
+.pb-kicker, .pb-quote { text-shadow: 0 1px 2px rgba(0,0,0,.35), 0 2px 24px rgba(0,0,0,.45); }
+.pb-content {
+  position: relative; padding-bottom: clamp(56px, 9vw, 112px);
+  opacity: calc(var(--r) * 1.4 - .3); transform: translateY(calc((1 - var(--r)) * 40px));
+}
+.pb-kicker { font-family: var(--f-mono); font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(250,246,238,.9); margin-bottom: 18px; }
+.pb-quote { font-family: var(--f-display); font-weight: 330; font-size: clamp(2.1rem, 5.4vw, 4.6rem); line-height: 1.04; letter-spacing: -.015em; color: #f6f2e8; max-width: 15ch; margin: 0; text-wrap: balance; }
+.pb-quote em { color: #ffcf8a; }
+.pb-credit { position: absolute; right: var(--gutter); bottom: 14px; font-family: var(--f-mono); font-size: .62rem; letter-spacing: .04em; color: rgba(246,242,232,.6); }
+.pb-credit:hover { color: #fff; }
+
+/* framed photo with a wipe-in reveal */
+.photo-card { margin: 36px 0 0; }
+.pc-media { border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 10; background: var(--basalt-3); box-shadow: 0 24px 60px -30px var(--shadow); }
+.pc-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.6s var(--ease); }
+.photo-card:hover .pc-media img { transform: scale(1.04); }
+.photo-card.reveal { opacity: 1; transform: none; }
+.photo-card.reveal .pc-media { clip-path: inset(0 0 100% 0 round 16px); transition: clip-path 1.3s var(--ease); }
+.photo-card.reveal .pc-media img { transform: scale(1.18); }
+.photo-card.reveal.in .pc-media { clip-path: inset(0 0 0 0 round 16px); }
+.photo-card.reveal.in .pc-media img { transform: scale(1); }
+.photo-card.reveal.in:hover .pc-media img { transform: scale(1.04); }
+.photo-card figcaption { margin-top: 12px; font-size: .82rem; line-height: 1.5; color: var(--ash-dim); }
+.photo-card figcaption a { display: block; margin-top: 2px; font-family: var(--f-mono); font-size: .64rem; letter-spacing: .03em; opacity: .8; }
+
+/* vision: always a night sky, with the Pacific Northwest seen from the ISS */
+.vision {
+  --basalt: #0b0d0f; --basalt-2: #111417; --basalt-3: #1a1f22;
+  --ash: #ece7db; --ash-dim: #b3ae9f; --fg-rgb: 236, 231, 219; --bg-rgb: 11, 13, 15;
+  --line: rgba(236, 231, 219, .14); --kicker: #ff6a2b; --ember: #ff6a2b; --ochre: #e0ad4c; --sage: #95a68a;
+  --stars: .75;
+  background: #07090b; color: var(--ash);
+}
+.vision-bg { position: absolute; inset: -8% 0; pointer-events: none; transform: translate3d(0, calc((var(--t, .5) - .5) * -10%), 0); }
+.vision-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center 70%; display: block; opacity: .9; }
+.vision-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #07090b 0%, rgba(7,9,11,.78) 30%, rgba(7,9,11,.45) 65%, rgba(7,9,11,.7) 100%); }
+.vision .stop p { color: var(--ash-dim); text-shadow: 0 1px 12px rgba(0,0,0,.8); }
+.vision h3 { color: var(--ash); }
+
+/* soften hard band edges into the next section */
+.photo-band + .section, .section + .photo-band { margin-top: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-band { clip-path: none; }
+  .pb-media, .vision-bg, .section-alt::before { transform: none; }
+  .pb-content { opacity: 1; transform: none; }
+}
+@media (max-width: 640px) {
+  .photo-band { height: 70vh; min-height: 380px; }
+  .pb-credit { left: var(--gutter); right: auto; }
+}
+
+.pb-right .pb-content { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+.pb-right .pb-scrim { background:
+  radial-gradient(ellipse 52% 62% at 82% 72%, rgba(10,12,11,.82), rgba(10,12,11,0) 74%),
+  linear-gradient(180deg, rgba(10,12,11,.2) 0%, rgba(10,12,11,0) 35%, rgba(10,12,11,.75) 100%); }
+.pb-right .pb-credit { right: auto; left: var(--gutter); }
+@media (max-width: 640px) { .pb-right .pb-content { align-items: flex-start; text-align: left; } }
+.pb-right .pb-media { inset: -10% 0 -10% -20%; }
+@media (max-width: 640px) { .pb-right .pb-media { inset: -10% 0; } }
